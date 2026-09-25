@@ -1,7 +1,9 @@
-# TITLE
-## SubTitle!
+# BUILD YOUR BOOKSHELF!
+## Book Tracker
 
-This file is where you will capture details about your 210 project. 
+My application is designed to be a booklist. It will allow you to add and remove books from your personal bookshelf based on what you are reading or want to read. Then you will be able to sort through you books and gather different pieces of information to help you decide what to read next! Books contain information such as title, author, genre, year, rating, target age category, and reading status. Age category documents the intended audience of the book and reading status documents your progress with the book reading (ex. not started, in progress, finished).
+
+I interviewed my sister who is an avid reader and asked her what kind of features she would like in a virtual bookshelf. She suggested being able to filter your bookshelf by genre and also to have the age group given for each group. 
 
 ### Project Specification
 
