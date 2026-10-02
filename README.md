@@ -35,7 +35,8 @@ As a reader with an existing bookshelf, I want to be able to view the books in m
 - Given that my bookshelf has ten books total, when I use the viewShelf function then I will see all the books, including their various infomation fields.
 - Given that there are non books in my bookshelf, when I use the viewShelf function I will see an empty bookshelf with no books in it. 
 ### Error Criteria: 
-- Given a bookshelf with duplicate books, I will not be able to view it because it will not be allowed to become a valid bookshelf under the addBooks/makeBookshelf functions. 
+- Given a bookshelf with duplicate books, when I use the viewShelf function, then I will not be able to view it because it could not go correctly through the addBooks/makeBookshelf functions. 
+
 
 
 ## User Story 4: analyze bookshelf
@@ -45,11 +46,10 @@ As a reader with an existing bookshelf, I would want to know how many books of a
 ### Success criteria:
 - Given that the bookshelf has 10 books total and 3 books are romances, when I use the countGenre function with romance, then the function will return me a number giving the count of romance books which is in this case 3.
 -  Given that the bookshelf has 10 books total and doesn't have a book that has genre "romance", when I try to use the countGenre function with "romance", then I will receive a count of zero.
--  - Given that the bookshelf has 10 books total and 3 books are for children, when I use the selectAge function with "child", then the function will return me a list of the 3 Books that are for children.
+-  Given that the bookshelf has 10 books total and 3 books are for children, when I use the selectAge function with "child", then the function will return me a list of the 3 Books that are for children.
 -  Given that the bookshelf has 10 books total and doesn't have a book that are for children, when I try to use the selectAge function with "child", then I will receive an empty array with no books in it.
 ### Error Criteria: 
-- NA: the Genre is already validated by the datatype and functions on the assumption that all Bookshelves are made through makeBookshelf and thus are valid.
-- NA: the ageCategory is already validated by the datatype and functions on the assumption that all Bookshelves are made through makeBookshelf and thus are valid.
+
 
 
 ### Project Specification
