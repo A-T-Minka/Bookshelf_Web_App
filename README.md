@@ -10,10 +10,10 @@ I interviewed my sister who is an avid reader and asked her what kind of feature
 ### Statement: 
 As a finder of a new book, I want to add it to my bookshelf, so that I have access to it and its details..
 ### Success criteria:
-- Given that the new book has all the details needed (title, author, genre, year, rating, ageCategory, readStatus), when I use the addBook function then my new book will be added to the array containing any other books I have on my bookshelf.
+- Given that the new book has all the details needed (title, author, genre, year, rating, ageCategory, readStatus), when I use the addBook function then my new book will be added to a new bookshelf that contains any other books I have on my bookshelf as well.
 ### Error Criteria: 
-- Given a book missing its author or any other criteria, when I try to add the book to my shelf I will receive an error message and it will not add to the shelf.
-- Given a boook that I already have on my shelf, when I try to add it, I will receive an error message and it will not add to the shelf.
+- Given a book that I already have on my shelf, when I try to add it, the asserts will catch it and the function will halt as it throws an error.
+- Given a book missing its author or any other criteria, when I try to make the book with makeBook so that I can add the book to my shelf the asserts will catch it and the function will halt.
 
 
 ## User Story 2: change reading status of a book
@@ -21,31 +21,35 @@ As a finder of a new book, I want to add it to my bookshelf, so that I have acce
 ### Statement: 
 As a reader of an existing book, I want to change its status, so that I know I have started reading it already or that I have completed it.
 ### Success criteria:
-- Given that the new book has status of "not started", when I use the updateStatus function with "in progress", then the book status will be updated to "in progress.
+- Given that the book has status of "not started", when I use the updateStatus function with "in progress", then the book status will be updated to "in progress".
 ### Error Criteria: 
-- Given a book that has status of "in progress", when I try to use the updateStatus function with "in progress", then I will receive an error message and nothing will change (the book remains unchanged).
+- Given a book that has status of "in progress", when I try to use the updateStatus function with "in progress", then nothing will change (the book remains unchanged).
+- Given a book that has status of "finished", when I try to use the updateStatus function with "in progress", then the assert will produce an error because you are not allowed to go from a "finished" book to an "in progress" books.
 
 
-## User Story 3: select books by reading status criteria
+## User Story 3: view my bookshelf
 
 ### Statement: 
-As a reader with an existing bookshelf, I want to return books by status, so that I can see which books I have not started, or are in progress, or i have finished.
+As a reader with an existing bookshelf, I want to be able to view the books in my bookshelf so that I know what I have to read or have been reading. 
 ### Success criteria:
-- Given that the bookshelf has 10 books total and 3 books have status of "not started", when I use the sortBooks function with "not started", then the function will return me a new bookshelf with only the three books that have the correct status.
+- Given that my bookshelf has ten books total, when I use the viewShelf function then I will see all the books, including their various infomation fields.
+- Given that there are non books in my bookshelf, when I use the viewShelf function I will see an empty bookshelf with no books in it. 
 ### Error Criteria: 
-- Given that the bookshelf has 10 books total and doesn't have a book that has status of "in progress", when I try to use the sortBooks function with "in progress", then I will receive an error message so that I know I am not currently reading any of those books.
+- Given a bookshelf with duplicate books, I will not be able to view it because it will not be allowed to become a valid bookshelf under the addBooks/makeBookshelf functions. 
 
 
-## User Story 3: count how many books from a specfic genre
+## User Story 4: analyze bookshelf
 
 ### Statement: 
-As a reader with an existing bookshelf, I want to know how many books of a given genre I have, so that I can see what kind of books I tend to read.
+As a reader with an existing bookshelf, I would want to know how many books of a given genre I have, so that I can see what kind of books I tend to read. I would also be interested in finding out which books are for different age categories. 
 ### Success criteria:
 - Given that the bookshelf has 10 books total and 3 books are romances, when I use the countGenre function with romance, then the function will return me a number giving the count of romance books which is in this case 3.
--  Given that the bookshelf has 10 books total and doesn't have a book that has genre "romance, when I try to use the countGenre function with "romance", then I will receive a count of zero.
+-  Given that the bookshelf has 10 books total and doesn't have a book that has genre "romance", when I try to use the countGenre function with "romance", then I will receive a count of zero.
+-  - Given that the bookshelf has 10 books total and 3 books are for children, when I use the selectAge function with "child", then the function will return me a list of the 3 Books that are for children.
+-  Given that the bookshelf has 10 books total and doesn't have a book that are for children, when I try to use the selectAge function with "child", then I will receive an empty array with no books in it.
 ### Error Criteria: 
-- Given a 
-
+- NA: the Genre is already validated by the datatype and functions on the assumption that all Bookshelves are made through makeBookshelf and thus are valid.
+- NA: the ageCategory is already validated by the datatype and functions on the assumption that all Bookshelves are made through makeBookshelf and thus are valid.
 
 
 ### Project Specification
