@@ -38,7 +38,7 @@ export function makeBook(
 		ageCategory: ageCategory,
 		readStatus: readStatus,
 	};
-}
+};
 
 export function duplicateBooks(books: Book[]): boolean {
 	for (let x = 0; x < books.length; x = x + 1) {
@@ -49,7 +49,7 @@ export function duplicateBooks(books: Book[]): boolean {
 		}
 	}
 	return false;
-}
+};
 
 export function makeBookShelf(books: Book[]): BookShelf {
 	assert(!duplicateBooks(books));
@@ -57,15 +57,41 @@ export function makeBookShelf(books: Book[]): BookShelf {
 	return {
 		books: books,
 	};
+};
+
+
+// ADD AN ADDBOOK FUNCTION TO MAKE SURE INVARIANT IS PRESERVED
+export function addBook(bookshelf: BookShelf, book: Book): BookShelf {
+    assert(!duplicateBooks([...bookshelf.books, book]));
+
+    return { books: [...bookshelf.books, book]};
 }
 
-export function countGenre(books: Book[], genre: Genre): number {
+
+export function countGenre(bookshelf: BookShelf, genre: Genre): number {
+    // trust that bookshelf is made through makeBookshelf
 	let n = 0;
 
-	for (const book of books) {
+	for (const book of bookshelf.books) {
 		if (book.genre === genre) {
 			n = n + 1;
 		}
 	}
 	return n;
 }
+
+export function updateStatus(book: Book, newStatus: Status): Book {
+    assert(book.readStatus !== "finished");
+    
+    book.readStatus = newStatus;
+	return book;
+};
+
+export function selectAge(bookshelf: BookShelf, age: Category): BookShelf {
+    const ageBooks = bookshelf.books.filter((book: Book) => {
+        return book.ageCategory === age;
+    });
+    return {
+        books: ageBooks
+    };
+};
