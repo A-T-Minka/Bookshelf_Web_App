@@ -50,7 +50,10 @@ export function duplicateBooks(books: Book[]): boolean {
 	}
 	return false;
 }
-
+/*
+MAIN INVARIANT: there can be no duplicate books in a bookshelf 
+(two books with the same title and author are considered duplicates)
+*/
 export function makeBookShelf(books: Book[]): BookShelf {
 	assert(!duplicateBooks(books));
 	return {
@@ -58,15 +61,17 @@ export function makeBookShelf(books: Book[]): BookShelf {
 	};
 }
 
-// ADD AN ADDBOOK FUNCTION TO MAKE SURE INVARIANT IS PRESERVED
+
 export function addBook(bookshelf: BookShelf, book: Book): BookShelf {
 	assert(!duplicateBooks([...bookshelf.books, book]));
 
 	return { books: [...bookshelf.books, book] };
 }
 
+/*
+Bookshelf would have been made through makeBookshelf, preserving the invariant
+*/
 export function countGenre(bookshelf: BookShelf, genre: Genre): number {
-	// trust that bookshelf is made through makeBookshelf
 	let n = 0;
 	for (const book of bookshelf.books) {
 		if (book.genre === genre) {
