@@ -54,6 +54,7 @@ As a reader with an existing bookshelf, I would want to know how many books of a
 -  Given that the bookshelf has 10 books total and 3 books are for children, when I use the selectAge function with "child", then the function will return me a list of the 3 Books that are for children.
 -  Given that the bookshelf has 10 books total and doesn't have a book that are for children, when I try to use the selectAge function with "child", then I will receive an empty array with no books in it.
 #### Error Criteria: 
+- Given a genre or ageCategory that doesn't exist, when you try to use it as a function input, the typechecker will catch it and the function will not run/work. 
 
 
 
