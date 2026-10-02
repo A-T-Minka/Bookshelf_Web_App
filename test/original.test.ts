@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { Book, BookShelf, countGenre, duplicateBooks, makeBook, makeBookShelf } from "../src/phase1";
+import { addBook, Book, BookShelf, countGenre, duplicateBooks, makeBook, makeBookShelf, selectAge, updateStatus } from "../src/phase1";
 
 const greenEggs: Book = {
 	title: "Green Eggs and Ham",
@@ -31,9 +31,9 @@ const anneOfAvonlea: Book = {
 	readStatus: "not started",
 };
 
-const anneOfGreenGables: Book ={
-    title: "Anne of Green Gables",
-    author: "Lucy Maud Montgomery",
+const anneOfGreenGables: Book = {
+	title: "Anne of Green Gables",
+	author: "Lucy Maud Montgomery",
 	genre: "novel",
 	year: 1908,
 	rating: 3,
@@ -71,32 +71,105 @@ describe("duplicateBooks", () => {
 	});
 });
 
-
 describe("makeBookshelf", () => {
 	test("check valid bookshelf", () => {
-		expect(makeBookShelf([greenEggs, anneOfAvonlea])
-    ).toEqual({books: [greenEggs, anneOfAvonlea]});
+		expect(makeBookShelf([greenEggs, anneOfAvonlea])).toEqual({ books: [greenEggs, anneOfAvonlea] });
 	});
 
 	test("invalid lists", () => {
-		expect(() =>makeBookShelf([anneOfAvonlea, anneOfAvonlea])
-    ).toThrow();
+		expect(() => makeBookShelf([anneOfAvonlea, anneOfAvonlea])).toThrow();
 	});
 });
 
-describe("countGenre", ( )=> {
-    test("none in genre", () => {
-        expect(countGenre([greenEggs, anneOfAvonlea], "romance")
-    ).toEqual(0);
+describe("addBook", () => {
+    test("make valid bookshelf with additional book", () => {
+        expect(addBook({ books: [anneOfAvonlea, anneOfGreenGables]}, greenEggs)).toEqual(
+            {books: [anneOfAvonlea, anneOfGreenGables, greenEggs]}
+        );
     });
 
-    test("one in genre", () => {
-        expect(countGenre([greenEggs, anneOfAvonlea], "novel")
-    ).toEqual(1);
+    test("throw error with duplicate book", () => {
+        expect(() => addBook({ books: [anneOfAvonlea, anneOfGreenGables]}, anneOfAvonlea)).toThrow();
     });
+})
 
-    test("all in genre", () => {
-        expect(countGenre([anneOfGreenGables, anneOfAvonlea], "novel")
-    ).toEqual(2);
+
+describe("countGenre", () => {
+	test("none in genre", () => {
+		expect(countGenre({ books: [greenEggs, anneOfAvonlea] }, "romance")).toEqual(0);
+	});
+
+	test("one in genre", () => {
+		expect(countGenre({ books: [greenEggs, anneOfAvonlea] }, "novel")).toEqual(1);
+	});
+
+	test("all in genre", () => {
+		expect(countGenre({ books: [anneOfGreenGables, anneOfAvonlea] }, "novel")).toEqual(2);
+	});
+
+	test("empty bookshelf", () => {
+		expect(countGenre({ books: [] }, "novel")).toEqual(0);
+	});
+
+	test("more than two", () => {
+		expect(countGenre({ books: [prideAndPrejudice, anneOfAvonlea, anneOfGreenGables] }, "novel")).toEqual(2);
+	});
+});
+
+describe("updateStatus", () => {
+	test("different status", () => {
+		expect(updateStatus(anneOfAvonlea, "finished")).toEqual({
+			title: "Anne of Avonlea",
+			author: "Lucy Maud Montgomery",
+			genre: "novel",
+			year: 1909,
+			rating: 4,
+			ageCategory: "teen",
+			readStatus: "finished",
+		});
+	});
+	test("same status", () => {
+		expect(updateStatus(anneOfGreenGables, "not started")).toEqual({
+			title: "Anne of Green Gables",
+			author: "Lucy Maud Montgomery",
+			genre: "novel",
+			year: 1908,
+			rating: 3,
+			ageCategory: "teen",
+			readStatus: "not started",
+		});
+	});
+    test("invalid status change", () => {
+        expect(() => updateStatus({ 
+            title: "Anne of Avonlea",
+			author: "Lucy Maud Montgomery",
+			genre: "novel",
+			year: 1909,
+			rating: 4,
+			ageCategory: "teen",
+			readStatus: "finished", }, "in progress")). toThrow();
     });
 });
+
+describe("selectAge", () => {
+    test(
+        "one book with right age", () => {
+            expect(selectAge({books: [anneOfAvonlea, anneOfGreenGables, greenEggs]}, "child")).toEqual({
+                books: [greenEggs]
+            });
+        });
+
+    test(
+        "no books with right age", () => {
+            expect(selectAge({books: [anneOfAvonlea, anneOfGreenGables, prideAndPrejudice]}, "child")).toEqual({
+                books: []
+            });
+        });
+
+    test(
+        "all books with right age", () => {
+            expect(selectAge({books: [anneOfAvonlea, anneOfGreenGables]}, "teen")).toEqual({
+                books: [anneOfAvonlea, anneOfGreenGables]
+            });
+        });
+})
