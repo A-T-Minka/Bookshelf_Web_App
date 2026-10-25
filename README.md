@@ -57,6 +57,25 @@ As a reader with an existing bookshelf, I would want to know how many books of a
 - Given a genre or ageCategory that doesn't exist, when you try to use it as a function input, the typechecker will catch it and the function will not run/work. 
 
 
+### User Story 5: save data
+#### Statement:
+As a reader with an existing bookshelf, I want my bookshelf to be saved in the current condition, so that my data is preserved and I can come back to it later.
+#### Success criteria:
+- Given a bookshelf with 10 books, when I add a book that fulfills my invariant (no duplicate books), that book is saved to my bookshelf and the saved bookshelf contains all the books.
+- Given a bookshelf with 10 books, when I add a book that fulfills my invariant (no duplicate books), that bookshelf now has eleven books
+#### Error Criteria: 
+- Given a bookshelf, when I try to add a book to the shelf that is already on the bookshelf, it will not be saved and an error will be thrown.
+
+
+### User Story 6: save and reload data
+#### Statement:
+As a reader with an existing bookshelf, I want my bookshelf to be able to be reloaded, so that I can come back to it and reload at another time.
+#### Success criteria:
+- Given a bookshelf with 10 books, when I close the app and the reload it, my bookshelf should still contain 10 books.
+- Given a bookshelf with 10 books, when I add a book that fulfills my invariant (no duplicate books), the next time that I load the bookshelf it will have eleven books.
+#### Error Criteria: 
+- Given a malformed saved file, when I try to reload it an error message will be shown and the shelf will not be loaded. 
+
 
 ### Project Specification
 
