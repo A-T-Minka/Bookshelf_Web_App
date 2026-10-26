@@ -61,7 +61,6 @@ export function makeBookShelf(books: Book[]): BookShelf {
 	};
 }
 
-
 export function addBook(bookshelf: BookShelf, book: Book): BookShelf {
 	assert(!duplicateBooks([...bookshelf.books, book]));
 
