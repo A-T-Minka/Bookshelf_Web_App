@@ -1,3 +1,6 @@
+import { Bookshelf } from "../phase2_Bookshelf";
+import { Book } from "../phase1";
+import { readJsonFile } from "./persistence";
 /**
  * The state your handlers work on. Every handler receives this state.
  *
@@ -6,6 +9,8 @@
  */
 export type AppService = {
 	name: string;
+	bookshelf: Bookshelf;
+	savePath: string;
 };
 
 /**
@@ -17,5 +22,5 @@ export type AppService = {
  */
 export async function startService(): Promise<AppService> {
 	await Promise.resolve(); // in Phase 2, load saved state here
-	return { name: "210-project" };
+	return { name: "210-project", bookshelf: new Bookshelf([]), savePath: "data/bookshelf.json" };
 }
