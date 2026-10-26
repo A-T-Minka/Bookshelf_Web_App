@@ -70,40 +70,36 @@ describe("makeBook", () => {
 		).toThrow();
 	});
 
-    test("check year edge cases", () => {
-        expect(makeBook( "London Falling", "Patrick Keefe", "thriller", 2026, 3, "adult", "not started")).toEqual({
-            title: "London Falling",
+	test("check year edge cases", () => {
+		expect(makeBook("London Falling", "Patrick Keefe", "thriller", 2026, 3, "adult", "not started")).toEqual({
+			title: "London Falling",
 			author: "Patrick Keefe",
 			genre: "thriller",
 			year: 2026,
 			rating: 3,
 			ageCategory: "adult",
 			readStatus: "not started",
-        })
-    });
+		});
+	});
 
-    test("invalid year", () => {
+	test("invalid year", () => {
 		expect(() =>
 			makeBook("Green Eggs and Ham", "Doctor Seuss", "picture book", 3000, 4, "child", "not started"),
 		).toThrow();
 	});
 
-    test("invalid rating", () => {
+	test("invalid rating", () => {
 		expect(() =>
 			makeBook("Green Eggs and Ham", "Doctor Seuss", "picture book", 1960, 0, "child", "not started"),
 		).toThrow();
 	});
 
-    test("no author", () => {
-		expect(() =>
-			makeBook("Green Eggs and Ham", "", "picture book", 1960, 0, "child", "not started"),
-		).toThrow();
+	test("no author", () => {
+		expect(() => makeBook("Green Eggs and Ham", "", "picture book", 1960, 0, "child", "not started")).toThrow();
 	});
 
-    test("no title", () => {
-		expect(() =>
-			makeBook("", "Doctor Seuss", "picture book", 1960, 0, "child", "not started"),
-		).toThrow();
+	test("no title", () => {
+		expect(() => makeBook("", "Doctor Seuss", "picture book", 1960, 0, "child", "not started")).toThrow();
 	});
 });
 
@@ -116,11 +112,11 @@ describe("duplicateBooks", () => {
 		expect(duplicateBooks([anneOfAvonlea, anneOfAvonlea])).toEqual(true);
 	});
 
-    test("check valid lists with same author", () => {
+	test("check valid lists with same author", () => {
 		expect(duplicateBooks([anneOfGreenGables, anneOfAvonlea])).toEqual(false);
 	});
 
-    test("empty array", () => {
+	test("empty array", () => {
 		expect(duplicateBooks([])).toEqual(false);
 	});
 });
@@ -134,7 +130,7 @@ describe("makeBookshelf", () => {
 		expect(() => makeBookShelf([anneOfAvonlea, anneOfAvonlea])).toThrow();
 	});
 
-    test("check valid bookshelf with no books", () => {
+	test("check valid bookshelf with no books", () => {
 		expect(makeBookShelf([])).toEqual({ books: [] });
 	});
 });
@@ -150,21 +146,21 @@ describe("addBook", () => {
 		expect(() => addBook({ books: [anneOfAvonlea, anneOfGreenGables] }, anneOfAvonlea)).toThrow();
 	});
 
-    test("add book to empty bookshelf", () => {
+	test("add book to empty bookshelf", () => {
 		expect(addBook({ books: [] }, greenEggs)).toEqual({
 			books: [greenEggs],
 		});
 	});
 
-     test("show that creates new bookshelf by mutation", () => {
-        const bookshelf: BookShelf = {
-            books: [greenEggs],
-        }; 
-        addBook(bookshelf, anneOfAvonlea);
+	test("show that creates new bookshelf by mutation", () => {
+		const bookshelf: BookShelf = {
+			books: [greenEggs],
+		};
+		addBook(bookshelf, anneOfAvonlea);
 
 		expect(bookshelf).toEqual({
-            books: [greenEggs],
-        });
+			books: [greenEggs],
+		});
 	});
 });
 
@@ -229,19 +225,19 @@ describe("updateStatus", () => {
 			),
 		).toThrow();
 	});
-    test("changes original book!!! does not make new book!!", () => {
-        const book1: Book = {
-            title: "1984", 
-            author: "George Orwell", 
-            genre: "thriller",
-            year: 1949, 
-            rating: 5, 
-            ageCategory: "adult", 
-            readStatus: "not started",
-        };
-        updateStatus(book1, "in progress");
-        expect(book1.readStatus).toEqual("in progress");
-    })
+	test("changes original book!!! does not make new book!!", () => {
+		const book1: Book = {
+			title: "1984",
+			author: "George Orwell",
+			genre: "thriller",
+			year: 1949,
+			rating: 5,
+			ageCategory: "adult",
+			readStatus: "not started",
+		};
+		updateStatus(book1, "in progress");
+		expect(book1.readStatus).toEqual("in progress");
+	});
 });
 
 describe("selectAge", () => {
