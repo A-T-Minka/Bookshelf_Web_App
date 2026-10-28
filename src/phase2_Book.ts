@@ -68,7 +68,7 @@ export class Book {
 	getAgeCategory(): Category {
 		return this.ageCategory;
 	}
-// add getStatus
+	// add getStatus
 	getStatus(): Status {
 		return this.readStatus;
 	}
