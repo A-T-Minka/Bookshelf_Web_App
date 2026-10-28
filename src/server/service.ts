@@ -1,7 +1,8 @@
-import { Bookshelf } from "../phase2_Bookshelf";
-import { Book, Genre} from "../phase2_Book";
-import { readJsonFile, writeJsonFile } from "./persistence";
 import assert from "node:assert";
+import { Book, Genre } from "../phase2_Book";
+import { Bookshelf } from "../phase2_Bookshelf";
+import { HttpRequest, HttpResponse } from "./framework/router";
+import { readJsonFile, writeJsonFile } from "./persistence";
 /**
  * The state your handlers work on. Every handler receives this state.
  *
@@ -27,19 +28,19 @@ export async function startService(): Promise<AppService> {
 	// reasJSON returns ok if undefined or valid, if not the load the error
 	if (!saved.ok) {
 		throw new Error(saved.error);
-	} 
+	}
 	let bookshelf: Bookshelf;
 	if (saved.value === undefined) {
 		bookshelf = new Bookshelf([]);
 	} else {
 		bookshelf = loadBookshelf(saved.value);
 	}
-	
+
 	return { name: "210-project", bookshelf: bookshelf, savePath: savedPath };
 }
 
-// Project guidelines: 
-// "Your loader checks that the value has the shape you saved, then rebuilds the model from it through your constructors and operations. 
+// Project guidelines:
+// "Your loader checks that the value has the shape you saved, then rebuilds the model from it through your constructors and operations.
 // A file that would break the invariant should be refused with an error outcome."
 
 // this should check if the data is in the right format etc and go from JSON to bookshelf
@@ -59,23 +60,44 @@ function loadBookshelf(data: unknown): Bookshelf {
 		assert("readStatus" in item, "missing readStatus");
 
 		//check datatypes now always throw if incorrect
-		assert((typeof item.title === "string") && (item.title.length > 0), "malformed title");
-		assert((typeof item.author === "string") && (item.author.length > 0), "malformed author");
-		assert(item.genre ===  "novel" || 
-			item.genre === "sci-fi" || 
-			item.genre === "romance" ||
-			item.genre === "thriller" ||
-			item.genre === "non-fiction" ||
-			item.genre === "picture book", "malformed genre");
-		assert((typeof item.year === "number") && (Number.isInteger(item.year)) &&(1 <= item.year) && (item.year <= 2026), "malformed year");
-		assert((typeof item.rating === "number") && (1 <= item.rating) && (item.rating <= 5), "malformed rating");
-		assert(item.ageCategory === "child" || item.ageCategory === "teen" || item.ageCategory === "adult", "malformed ageCategory");
-		assert(item.readStatus === "not started" || item.readStatus === "in progress" || item.readStatus === "finished", "malformed readStatus");
-			const book = new Book(item.title, item.author, item.genre, item.year, item.rating, item.ageCategory, item.readStatus);
+		assert(typeof item.title === "string" && item.title.length > 0, "malformed title");
+		assert(typeof item.author === "string" && item.author.length > 0, "malformed author");
+		assert(
+			item.genre === "novel" ||
+				item.genre === "sci-fi" ||
+				item.genre === "romance" ||
+				item.genre === "thriller" ||
+				item.genre === "non-fiction" ||
+				item.genre === "picture book",
+			"malformed genre",
+		);
+		assert(
+			typeof item.year === "number" && Number.isInteger(item.year) && 1 <= item.year && item.year <= 2026,
+			"malformed year",
+		);
+		assert(typeof item.rating === "number" && 1 <= item.rating && item.rating <= 5, "malformed rating");
+		assert(
+			item.ageCategory === "child" || item.ageCategory === "teen" || item.ageCategory === "adult",
+			"malformed ageCategory",
+		);
+		assert(
+			item.readStatus === "not started" || item.readStatus === "in progress" || item.readStatus === "finished",
+			"malformed readStatus",
+		);
+		const book = new Book(
+			item.title,
+			item.author,
+			item.genre,
+			item.year,
+			item.rating,
+			item.ageCategory,
+			item.readStatus,
+		);
 
-			books.push(book);
-		} return new Bookshelf(books);
-} 
+		books.push(book);
+	}
+	return new Bookshelf(books);
+}
 
 /*
 export type Category = "child" | "teen" | "adult";
@@ -85,15 +107,22 @@ export type Status = "not started" | "in progress" | "finished";
 
 // bookshelf to plain data
 
-function bookshelfToPlainData(bookshelf: Bookshelf){
+function bookshelfToPlainData(bookshelf: Bookshelf) {
 	const shelf = bookshelf.viewBookshelf();
-	return shelf.map((book) => 
-	({title: book.getTitle(), 
-		author: book.getAuthor(), 
+	return shelf.map((book) => ({
+		title: book.getTitle(),
+		author: book.getAuthor(),
 		genre: book.getGenre(),
 		year: book.getYear(),
 		rating: book.getRating(),
 		ageCategory: book.getAgeCategory(),
 		readStatus: book.getStatus(),
 	}));
+}
+
+async function saveBookshelf(service: AppService): Promise<void> {
+	const result = await writeJsonFile(service.savePath, bookshelfToPlainData(service.bookshelf));
+	if (!result.ok) {
+		throw new Error(result.error);
+	}
 }
