@@ -1,6 +1,6 @@
 import { Bookshelf } from "../phase2_Bookshelf";
 import { Book, Genre} from "../phase2_Book";
-import { readJsonFile } from "./persistence";
+import { readJsonFile, writeJsonFile } from "./persistence";
 import assert from "node:assert";
 /**
  * The state your handlers work on. Every handler receives this state.
@@ -22,10 +22,27 @@ export type AppService = {
  * @returns the service handlers will be given
  */
 export async function startService(): Promise<AppService> {
-	await Promise.resolve(); // in Phase 2, load saved state here
-	return { name: "210-project", bookshelf: new Bookshelf([]), savePath: "data/bookshelf.json" };
+	const savedPath = "data/bookshelf.json";
+	const saved = await readJsonFile(savedPath);
+	// reasJSON returns ok if undefined or valid, if not the load the error
+	if (!saved.ok) {
+		throw new Error(saved.error);
+	} 
+	let bookshelf: Bookshelf;
+	if (saved.value === undefined) {
+		bookshelf = new Bookshelf([]);
+	} else {
+		bookshelf = loadBookshelf(saved.value);
+	}
+	
+	return { name: "210-project", bookshelf: bookshelf, savePath: savedPath };
 }
 
+// Project guidelines: 
+// "Your loader checks that the value has the shape you saved, then rebuilds the model from it through your constructors and operations. 
+// A file that would break the invariant should be refused with an error outcome."
+
+// this should check if the data is in the right format etc and go from JSON to bookshelf
 function loadBookshelf(data: unknown): Bookshelf {
 	assert(Array.isArray(data), "must be an array");
 	const books: Book[] = [];
@@ -50,7 +67,7 @@ function loadBookshelf(data: unknown): Bookshelf {
 			item.genre === "thriller" ||
 			item.genre === "non-fiction" ||
 			item.genre === "picture book", "malformed genre");
-		assert((typeof item.year === "number") && (1 <= item.year) && (item.year <= 2026), "malformed year");
+		assert((typeof item.year === "number") && (Number.isInteger(item.year)) &&(1 <= item.year) && (item.year <= 2026), "malformed year");
 		assert((typeof item.rating === "number") && (1 <= item.rating) && (item.rating <= 5), "malformed rating");
 		assert(item.ageCategory === "child" || item.ageCategory === "teen" || item.ageCategory === "adult", "malformed ageCategory");
 		assert(item.readStatus === "not started" || item.readStatus === "in progress" || item.readStatus === "finished", "malformed readStatus");
@@ -65,3 +82,18 @@ export type Category = "child" | "teen" | "adult";
 export type Genre = "novel" | "sci-fi" | "romance" | "thriller" | "non-fiction" | "picture book";
 export type Status = "not started" | "in progress" | "finished";
 */
+
+// bookshelf to plain data
+
+function bookshelfToPlainData(bookshelf: Bookshelf){
+	const shelf = bookshelf.viewBookshelf();
+	return shelf.map((book) => 
+	({title: book.getTitle(), 
+		author: book.getAuthor(), 
+		genre: book.getGenre(),
+		year: book.getYear(),
+		rating: book.getRating(),
+		ageCategory: book.getAgeCategory(),
+		readStatus: book.getStatus(),
+	}));
+}
