@@ -72,7 +72,7 @@ describe("addBooktoShelf", () => {
 		};
 
 		const response = await dispatch(routes, service, "POST", "/add", prideAndPrejudice);
-		expect(response.status).to.equal(200); //there is no other possible error code for this one
+		expect(response.status).to.equal(201); //there is no other possible error code for this one
 		expect(response.body).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice]);
 	});
 });
