@@ -33,7 +33,7 @@ export class Bookshelf {
 
 	addBook(book: Book): Bookshelf {
 		const newBooks = [...this.books, book];
-		assert(!this.duplicateBooks(newBooks));
+		assert(!this.duplicateBooks(newBooks), "already in shelf");
 
 		return new Bookshelf(newBooks);
 	}
