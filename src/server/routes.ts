@@ -1,4 +1,6 @@
+
 import { Book } from "../phase2_Book";
+import { Bookshelf } from "../phase2_Bookshelf";
 import { type HttpRequest, type HttpResponse, type Route, respond } from "./framework/router";
 import type { AppService } from "./service";
 
@@ -10,6 +12,8 @@ export const routes: Route<AppService>[] = [
 	{ method: "GET", pattern: "/health", handler: getHealth },
 	{ method: "GET", pattern: "/books", handler: viewShelf },
 	{ method: "POST", pattern: "/add", handler: addBooktoShelf },
+	{ method: "PUT", pattern: "/status", handler: updateBookFromShelf },
+	{ method: "GET", pattern: "/genre", handler: countBooksByGenre }
 ];
 
 /**
@@ -28,7 +32,7 @@ export function viewShelf(request: HttpRequest, service: AppService): HttpRespon
 }
 
 export function addBooktoShelf(request: HttpRequest, service: AppService): HttpResponse {
-	//verifies types and then runs the rewuest 
+	//verifies types and then runs the rewuest
 	if (typeof request.body === "object" && request.body !== null) {
 		if (
 			!("title" in request.body) ||
@@ -51,7 +55,9 @@ export function addBooktoShelf(request: HttpRequest, service: AppService): HttpR
 		}
 		if (
 			!("year" in request.body) ||
-			typeof request.body.year !== "number" || !Number.isInteger(request.body.year) || 1 > request.body.year ||
+			typeof request.body.year !== "number" ||
+			!Number.isInteger(request.body.year) ||
+			1 > request.body.year ||
 			request.body.year > 2026
 		) {
 			return respond(400, "body not valid");
@@ -101,4 +107,59 @@ export function addBooktoShelf(request: HttpRequest, service: AppService): HttpR
 		}
 	}
 	return respond(400, "body not valid");
+}
+
+export function updateBookFromShelf(request: HttpRequest, service: AppService): HttpResponse {
+	const getShelf = service.bookshelf.viewBookshelf();
+	if (typeof request.body === "object" && request.body !== null) {
+		// check types
+		if (
+			!("title" in request.body) ||
+			typeof request.body.title !== "string" ||
+			!("author" in request.body) ||
+			typeof request.body.author !== "string" ||
+			!("readStatus" in request.body) ||
+			typeof request.body.readStatus !== "string" ||
+			(request.body.readStatus !== "not started" &&
+				request.body.readStatus !== "in progress" &&
+				request.body.readStatus !== "finished")
+		) {
+			return respond(400, "body not valid"); //bad types
+		}
+		for (let x = 0; x < getShelf.length; x = x + 1) {
+			if (getShelf[x].getTitle() === request.body.title && getShelf[x].getAuthor() === request.body.author) {
+				const updated = getShelf[x].updateStatus(request.body.readStatus);
+				return respond(200, updated); //yayyyyyy it workedddddd
+			}
+		}
+		return respond(404, "book not found"); //book is not in shelf
+	}
+	return respond(400, "book not valid"); //needed one more error
+}
+
+export function countBooksByGenre(request: HttpRequest, service: AppService): HttpResponse {
+	const genre = request.query.genre;
+	if (!("genre" in request.query) ||
+			(genre !== "novel" &&
+				genre !== "sci-fi" &&
+				genre !== "romance" &&
+				genre !== "thriller" &&
+				genre !== "non-fiction" &&
+				genre !== "picture book")
+		) {
+			return respond(400, "not valid");
+		} const counted = service.bookshelf.countGenre(genre)
+		return respond(200, counted);
+}
+
+export function filterByAge(request: HttpRequest, service: AppService): HttpResponse {
+	const age = request.query.ageCategory;
+	if (!("ageCategory" in request.query) ||
+			(age !== "child" &&
+				age !== "teen" &&
+				age !== "adult")
+			) {
+			return respond(400, "not valid");
+		} const counted = service.bookshelf.selectAge(age)
+		return respond(200, counted);
 }
