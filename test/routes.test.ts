@@ -72,7 +72,62 @@ describe("addBooktoShelf", () => {
 		};
 
 		const response = await dispatch(routes, service, "POST", "/add", prideAndPrejudice);
-		expect(response.status).to.equal(201); //there is no other possible error code for this one
+		expect(response.status).to.equal(201);
 		expect(response.body).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice]);
+	});
+
+	test(" POST /books throws if book is already on shelf", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea]);
+
+		const service: AppService = {
+			name: "test addbook",
+			bookshelf: bookshelf,
+			savePath: "test3.json",
+		};
+
+		const response = await dispatch(routes, service, "POST", "/add", greenEggs);
+		expect(response.status).to.equal(409);
+		expect(response.body).to.equal("already in shelf");
+	});
+});
+
+describe("updateBookFromShelf", () => {
+	test(" PUT /status lets you change the status of a book", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, prideAndPrejudice]);
+		const service: AppService = {
+			name: "test update book from shelf",
+			bookshelf: bookshelf,
+			savePath: "test4.json",
+		};
+
+		const response = await dispatch(routes, service, "PUT", "/status", {title: prideAndPrejudice.getTitle(), author: prideAndPrejudice.getAuthor(), readStatus: "in progress"});
+		expect(response.status).to.equal(200); //there is no other possible error code for this one
+		expect(prideAndPrejudice.getStatus()).to.equal("in progress");
+	});
+
+    test(" PUT /status lets you change the status of a book", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea]);
+		const service: AppService = {
+			name: "test update book from shelf",
+			bookshelf: bookshelf,
+			savePath: "test4.json",
+		};
+
+		const response = await dispatch(routes, service, "PUT", "/status", {title: prideAndPrejudice.getTitle(), author: prideAndPrejudice.getAuthor(), readStatus: "in progress"});
+		expect(response.status).to.equal(404); //there is no other possible error code for this one
+		expect(response.body).to.equal("book not found");
+	});
+
+        test(" PUT /status lets you change the status of a book", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, prideAndPrejudice]);
+		const service: AppService = {
+			name: "test update book from shelf",
+			bookshelf: bookshelf,
+			savePath: "test4.json",
+		};
+
+		const response = await dispatch(routes, service, "PUT", "/status", {title: prideAndPrejudice.getTitle(), author: 303, readStatus: "in progress"});
+		expect(response.status).to.equal(400); //there is no other possible error code for this one
+		expect(response.body).to.equal("body not valid");
 	});
 });
