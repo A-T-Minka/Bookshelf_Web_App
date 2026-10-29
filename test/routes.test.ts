@@ -5,7 +5,13 @@ import { dispatch, type HttpRequest, type HttpResponse, type Route, respond } fr
 import { routes } from "../src/server/routes";
 import { AppService } from "../src/server/service";
 
-const greenEggs: Book = new Book("Green Eggs and Ham", "Doctor Seuss", "picture book", 1960, 3, "child", "not started");
+const greenEggs: Book = new Book(
+    "Green Eggs and Ham", 
+    "Doctor Seuss", 
+    "picture book", 
+    1960, 3, 
+    "child", 
+    "not started");
 
 const prideAndPrejudice: Book = new Book(
 	"Pride and Prejudice",
