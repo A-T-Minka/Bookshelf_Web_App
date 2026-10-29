@@ -1,4 +1,3 @@
-
 import { Book } from "../phase2_Book";
 import { Bookshelf } from "../phase2_Bookshelf";
 import { type HttpRequest, type HttpResponse, type Route, respond } from "./framework/router";
@@ -14,7 +13,7 @@ export const routes: Route<AppService>[] = [
 	{ method: "POST", pattern: "/add", handler: addBooktoShelf },
 	{ method: "PUT", pattern: "/status", handler: updateBookFromShelf },
 	{ method: "GET", pattern: "/genre", handler: countBooksByGenre },
-	{ method: "GET", pattern: "/age", handler: filterByAge }
+	{ method: "GET", pattern: "/age", handler: filterByAge },
 ];
 
 /**
@@ -140,27 +139,26 @@ export function updateBookFromShelf(request: HttpRequest, service: AppService): 
 
 export function countBooksByGenre(request: HttpRequest, service: AppService): HttpResponse {
 	const genre = request.query.genre;
-	if (!("genre" in request.query) ||
-			(genre !== "novel" &&
-				genre !== "sci-fi" &&
-				genre !== "romance" &&
-				genre !== "thriller" &&
-				genre !== "non-fiction" &&
-				genre !== "picture book")
-		) {
-			return respond(400, "not valid");
-		} const counted = service.bookshelf.countGenre(genre)
-		return respond(200, counted);
+	if (
+		!("genre" in request.query) ||
+		(genre !== "novel" &&
+			genre !== "sci-fi" &&
+			genre !== "romance" &&
+			genre !== "thriller" &&
+			genre !== "non-fiction" &&
+			genre !== "picture book")
+	) {
+		return respond(400, "not valid");
+	}
+	const counted = service.bookshelf.countGenre(genre);
+	return respond(200, counted);
 }
 
 export function filterByAge(request: HttpRequest, service: AppService): HttpResponse {
 	const age = request.query.ageCategory;
-	if (!("ageCategory" in request.query) ||
-			(age !== "child" &&
-				age !== "teen" &&
-				age !== "adult")
-			) {
-			return respond(400, "not valid");
-		} const counted = service.bookshelf.selectAge(age)
-		return respond(200, counted);
+	if (!("ageCategory" in request.query) || (age !== "child" && age !== "teen" && age !== "adult")) {
+		return respond(400, "not valid");
+	}
+	const counted = service.bookshelf.selectAge(age);
+	return respond(200, counted);
 }
