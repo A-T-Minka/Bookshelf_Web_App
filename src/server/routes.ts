@@ -13,7 +13,8 @@ export const routes: Route<AppService>[] = [
 	{ method: "GET", pattern: "/books", handler: viewShelf },
 	{ method: "POST", pattern: "/add", handler: addBooktoShelf },
 	{ method: "PUT", pattern: "/status", handler: updateBookFromShelf },
-	{ method: "GET", pattern: "/genre", handler: countBooksByGenre }
+	{ method: "GET", pattern: "/genre", handler: countBooksByGenre },
+	{ method: "GET", pattern: "/age", handler: filterByAge }
 ];
 
 /**
