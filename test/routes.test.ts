@@ -5,13 +5,7 @@ import { dispatch, type HttpRequest, type HttpResponse, type Route, respond } fr
 import { routes } from "../src/server/routes";
 import { AppService } from "../src/server/service";
 
-const greenEggs: Book = new Book(
-    "Green Eggs and Ham", 
-    "Doctor Seuss", 
-    "picture book", 
-    1960, 3, 
-    "child", 
-    "not started");
+const greenEggs: Book = new Book("Green Eggs and Ham", "Doctor Seuss", "picture book", 1960, 3, "child", "not started");
 
 const prideAndPrejudice: Book = new Book(
 	"Pride and Prejudice",
@@ -106,12 +100,16 @@ describe("updateBookFromShelf", () => {
 			savePath: "test4.json",
 		};
 
-		const response = await dispatch(routes, service, "PUT", "/status", {title: prideAndPrejudice.getTitle(), author: prideAndPrejudice.getAuthor(), readStatus: "in progress"});
+		const response = await dispatch(routes, service, "PUT", "/status", {
+			title: prideAndPrejudice.getTitle(),
+			author: prideAndPrejudice.getAuthor(),
+			readStatus: "in progress",
+		});
 		expect(response.status).to.equal(200); //there is no other possible error code for this one
 		expect(prideAndPrejudice.getStatus()).to.equal("in progress");
 	});
 
-    test(" PUT /status lets you change the status of a book", async () => {
+	test(" PUT /status lets you change the status of a book", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea]);
 		const service: AppService = {
 			name: "test update book from shelf",
@@ -119,12 +117,16 @@ describe("updateBookFromShelf", () => {
 			savePath: "test5.json",
 		};
 
-		const response = await dispatch(routes, service, "PUT", "/status", {title: prideAndPrejudice.getTitle(), author: prideAndPrejudice.getAuthor(), readStatus: "in progress"});
+		const response = await dispatch(routes, service, "PUT", "/status", {
+			title: prideAndPrejudice.getTitle(),
+			author: prideAndPrejudice.getAuthor(),
+			readStatus: "in progress",
+		});
 		expect(response.status).to.equal(404); //there is no other possible error code for this one
 		expect(response.body).to.equal("book not found");
 	});
 
-        test(" PUT /status lets you change the status of a book", async () => {
+	test(" PUT /status lets you change the status of a book", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, prideAndPrejudice]);
 		const service: AppService = {
 			name: "test update book from shelf",
@@ -132,7 +134,11 @@ describe("updateBookFromShelf", () => {
 			savePath: "test6.json",
 		};
 
-		const response = await dispatch(routes, service, "PUT", "/status", {title: prideAndPrejudice.getTitle(), author: 303, readStatus: "in progress"});
+		const response = await dispatch(routes, service, "PUT", "/status", {
+			title: prideAndPrejudice.getTitle(),
+			author: 303,
+			readStatus: "in progress",
+		});
 		expect(response.status).to.equal(400); //there is no other possible error code for this one
 		expect(response.body).to.equal("body not valid");
 	});
@@ -148,11 +154,11 @@ describe("countGenre", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/genre?genre=novel", undefined);
-		expect(response.status).to.equal(200); 
+		expect(response.status).to.equal(200);
 		expect(response.body).to.deep.equal(2);
 	});
 
-    test(" GET /genre gives you 0 when no books of genre", async () => {
+	test(" GET /genre gives you 0 when no books of genre", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables]);
 		const service: AppService = {
 			name: "test viewshelf",
@@ -161,11 +167,11 @@ describe("countGenre", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/genre?genre=thriller", undefined);
-		expect(response.status).to.equal(200); 
+		expect(response.status).to.equal(200);
 		expect(response.body).to.deep.equal(0);
 	});
 
-     test(" GET /genre gives you error when invalid genre", async () => {
+	test(" GET /genre gives you error when invalid genre", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables]);
 		const service: AppService = {
 			name: "test viewshelf",
@@ -174,7 +180,7 @@ describe("countGenre", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/genre?genre=345", undefined);
-		expect(response.status).to.equal(400); 
+		expect(response.status).to.equal(400);
 		expect(response.body).to.deep.equal("not valid");
 	});
 });
@@ -189,11 +195,11 @@ describe("filterBooksByAge", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/age?ageCategory=teen", undefined);
-		expect(response.status).to.equal(200); 
-		expect(response.body).to.deep.equal({books: [anneOfAvonlea, anneOfGreenGables]});
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal({ books: [anneOfAvonlea, anneOfGreenGables] });
 	});
 
-    test(" GET /age gives you books of age category given age is adult", async () => {
+	test(" GET /age gives you books of age category given age is adult", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables, prideAndPrejudice]);
 		const service: AppService = {
 			name: "test viewshelf",
@@ -202,11 +208,11 @@ describe("filterBooksByAge", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/age?ageCategory=adult", undefined);
-		expect(response.status).to.equal(200); 
-		expect(response.body).to.deep.equal({books: [prideAndPrejudice]});
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal({ books: [prideAndPrejudice] });
 	});
 
-     test(" GET /age gives you books of age category given age is child", async () => {
+	test(" GET /age gives you books of age category given age is child", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables]);
 		const service: AppService = {
 			name: "test viewshelf",
@@ -215,11 +221,11 @@ describe("filterBooksByAge", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/age?ageCategory=child", undefined);
-		expect(response.status).to.equal(200); 
-		expect(response.body).to.deep.equal({books: [greenEggs]});
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal({ books: [greenEggs] });
 	});
 
-     test(" GET /age gives you empty bookshelf if no books of age category found", async () => {
+	test(" GET /age gives you empty bookshelf if no books of age category found", async () => {
 		const bookshelf = new Bookshelf([anneOfAvonlea, anneOfGreenGables]);
 		const service: AppService = {
 			name: "test viewshelf",
@@ -228,11 +234,11 @@ describe("filterBooksByAge", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/age?ageCategory=child", undefined);
-		expect(response.status).to.equal(200); 
-		expect(response.body).to.deep.equal({books: []});
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal({ books: [] });
 	});
 
-    test(" GET /age gives you error if invalid age", async () => {
+	test(" GET /age gives you error if invalid age", async () => {
 		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables]);
 		const service: AppService = {
 			name: "test viewshelf",
@@ -241,7 +247,7 @@ describe("filterBooksByAge", () => {
 		};
 
 		const response = await dispatch(routes, service, "GET", "/age?ageCategory=pickle", undefined);
-		expect(response.status).to.equal(400); 
+		expect(response.status).to.equal(400);
 		expect(response.body).to.deep.equal("not valid");
-    });
+	});
 });
