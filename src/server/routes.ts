@@ -1,8 +1,9 @@
+import { error } from "node:console";
 import { Book } from "../phase2_Book";
 import { Bookshelf } from "../phase2_Bookshelf";
 import { type HttpRequest, type HttpResponse, type Route, respond } from "./framework/router";
 import type { AppService } from "./service";
-
+import { saveBookshelf } from "./service";
 /**
  * The route table mapping routes to handlers. Routes are tried in order
  * and the first match is used. Add a row for each of your endpoints.
@@ -31,7 +32,7 @@ export function viewShelf(request: HttpRequest, service: AppService): HttpRespon
 	return respond(200, books);
 }
 
-export function addBooktoShelf(request: HttpRequest, service: AppService): HttpResponse {
+export async function addBooktoShelf(request: HttpRequest, service: AppService): Promise<HttpResponse> {
 	//verifies types and then runs the rewuest
 	if (typeof request.body === "object" && request.body !== null) {
 		if (
@@ -85,7 +86,7 @@ export function addBooktoShelf(request: HttpRequest, service: AppService): HttpR
 				request.body.readStatus !== "finished")
 		) {
 			return respond(400, "body not valid");
-		}
+		} let updateShelf: Bookshelf
 		try {
 			const newBook = new Book(
 				request.body.title,
@@ -96,20 +97,28 @@ export function addBooktoShelf(request: HttpRequest, service: AppService): HttpR
 				request.body.ageCategory,
 				request.body.readStatus,
 			);
-			const updateShelf = service.bookshelf.addBook(newBook);
-			return respond(201, updateShelf.viewBookshelf());
+			updateShelf = service.bookshelf.addBook(newBook);
+			// service.bookshelf = updateShelf;
+			// await saveBookshelf(service);
+			// return respond(201, updateShelf.viewBookshelf());
 		} catch (error) {
 			//check for duplicate books!!!!!!!!!
 			if (error instanceof Error && error.message.includes("already in shelf")) {
 				return respond(409, error.message);
 			}
 			return respond(400, "invalid request");
+		} service.bookshelf = updateShelf
+		try {
+			await saveBookshelf(service);
+		} catch {
+			return respond(500, "could not save")
 		}
-	}
+		return respond(201, updateShelf.viewBookshelf());
+	} 
 	return respond(400, "body not valid");
 }
 
-export function updateBookFromShelf(request: HttpRequest, service: AppService): HttpResponse {
+export async function updateBookFromShelf(request: HttpRequest, service: AppService): Promise<HttpResponse> {
 	const getShelf = service.bookshelf.viewBookshelf();
 	if (typeof request.body === "object" && request.body !== null) {
 		// check types
@@ -127,9 +136,19 @@ export function updateBookFromShelf(request: HttpRequest, service: AppService): 
 			return respond(400, "body not valid"); //bad types
 		}
 		for (let x = 0; x < getShelf.length; x = x + 1) {
-			if (getShelf[x].getTitle() === request.body.title && getShelf[x].getAuthor() === request.body.author) {
-				const updated = getShelf[x].updateStatus(request.body.readStatus);
-				return respond(200, updated); //yayyyyyy it workedddddd
+			if (getShelf[x].getTitle() === request.body.title 
+			&& getShelf[x].getAuthor() === request.body.author) {
+				let updated: Book;
+				try {
+				updated = getShelf[x].updateStatus(request.body.readStatus);
+				} catch {
+						return respond(400, "status update didn't work");
+					} try {
+				await saveBookshelf(service);
+			} catch {
+					return respond(500, "could not save")
+				}   
+				return respond(200, updated);
 			}
 		}
 		return respond(404, "book not found"); //book is not in shelf
