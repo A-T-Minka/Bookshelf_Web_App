@@ -77,6 +77,25 @@ As a reader with an existing bookshelf, I want my bookshelf to be able to be rel
 - Given a malformed saved file, when I try to reload it an error message will be shown and the shelf will not be loaded. 
 
 
+### User Story 7: remove a book
+#### Statement:
+As a reader with an existing bookshelf, I want to be able to remove a book from my shelf, so that I can remove a book when I have finished read it or don't want to continue reading.
+#### Success criteria:
+- Given a bookshelf with 10 books, when I remove a book, I should get a bookshelf containing 9 books.
+- Given a bookshelf with 10 books, when I remove a book, next time I load it it should only contain 9 books.
+#### Error Criteria: 
+- Given a boook that doesn't exist, when I try to remove it an error message will show and no changes will take place. 
+
+
+### User Story 8: average rating
+#### Statement:
+As a reader with an existing bookshelf, I want to be able to get the average rating of my shelf, so that I can see if my reading list is made up of high quality literature.
+#### Success criteria:
+- Given a bookshelf with 3 books rated 4 3 2 respectively, when I get the average I should be returned the number 3.
+#### Error Criteria: 
+- Given a bookshelf with 0 books, when I try to get the rating it will return an error (avoiding division by zero).
+
+
 ### Project Specification
 
 The project specifications can be found in [ELMS](https://elms.ltic.ubc.ca/#/2026w1/cpsc-210/project).
