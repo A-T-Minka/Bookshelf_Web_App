@@ -3,7 +3,8 @@ import { Book } from "../src/phase2_Book";
 import { Bookshelf } from "../src/phase2_Bookshelf";
 import { dispatch, type HttpRequest, type HttpResponse, type Route, respond } from "../src/server/framework/router";
 import { routes } from "../src/server/routes";
-import { AppService } from "../src/server/service";
+import { AppService, startService } from "../src/server/service";
+import { readJsonFile } from "../src/server/persistence";
 
 const greenEggs: Book = new Book("Green Eggs and Ham", "Doctor Seuss", "picture book", 1960, 3, "child", "not started");
 
@@ -74,6 +75,10 @@ describe("addBooktoShelf", () => {
 		const response = await dispatch(routes, service, "POST", "/add", prideAndPrejudice);
 		expect(response.status).to.equal(201);
 		expect(response.body).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice]);
+		const reload = await startService(service.savePath);
+		const reloadedBooks = reload.bookshelf.viewBookshelf();
+		expect(reloadedBooks).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice])
+
 	});
 
 	test(" POST /books throws if book is already on shelf", async () => {
@@ -105,8 +110,19 @@ describe("updateBookFromShelf", () => {
 			author: prideAndPrejudice.getAuthor(),
 			readStatus: "in progress",
 		});
-		expect(response.status).to.equal(200); //there is no other possible error code for this one
+		expect(response.status).to.equal(200); 
+		const booksAfter = service.bookshelf.viewBookshelf();
+		expect(booksAfter.some((b) => b.getTitle() === "Pride and Prejudice")).to.equal(true);
 		expect(prideAndPrejudice.getStatus()).to.equal("in progress");
+		expect(service.bookshelf.viewBookshelf()[2].getStatus()).to.deep.equal("in progress"); //double check save
+		const saved = await readJsonFile(service.savePath);
+		console.log(saved);
+
+		const reload = await startService(service.savePath);
+
+		console.log("reload path:", reload.savePath);
+		const reloadedBook = reload.bookshelf.viewBookshelf().find((b) => b.getTitle() === "Pride and Prejudice");
+		expect(reloadedBook?.getStatus()).to.equal("in progress");
 	});
 
 	test(" PUT /status lets you change the status of a book", async () => {
