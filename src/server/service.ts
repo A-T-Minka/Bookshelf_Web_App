@@ -22,9 +22,10 @@ export type AppService = {
  *
  * @returns the service handlers will be given
  */
-export async function startService(): Promise<AppService> {
-	const savedPath = "data/bookshelf.json";
-	const saved = await readJsonFile(savedPath);
+export async function startService(savePath = "data/bookshelf.json"): Promise<AppService> {
+	//const savedPath = "data/bookshelf.json";
+	const saved = await readJsonFile(savePath);
+	console.log("data read:", saved);
 	// reasJSON returns ok if undefined or valid, if not the load the error
 	if (!saved.ok) {
 		throw new Error(saved.error);
@@ -36,7 +37,7 @@ export async function startService(): Promise<AppService> {
 		bookshelf = loadBookshelf(saved.value);
 	}
 
-	return { name: "210-project", bookshelf: bookshelf, savePath: savedPath };
+	return { name: "210-project", bookshelf: bookshelf, savePath: savePath };
 }
 
 // Project guidelines:
