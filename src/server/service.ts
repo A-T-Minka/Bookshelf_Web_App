@@ -120,7 +120,7 @@ function bookshelfToPlainData(bookshelf: Bookshelf) {
 	}));
 }
 
-async function saveBookshelf(service: AppService): Promise<void> {
+export async function saveBookshelf(service: AppService): Promise<void> {
 	const result = await writeJsonFile(service.savePath, bookshelfToPlainData(service.bookshelf));
 	if (!result.ok) {
 		throw new Error(result.error);
