@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Green Eggs and Ham",
+    "author": "Doctor Seuss",
+    "genre": "picture book",
+    "year": 1960,
+    "rating": 3,
+    "ageCategory": "child",
+    "readStatus": "not started"
+  },
+  {
+    "title": "Anne of Avonlea",
+    "author": "Lucy Maud Montgomery",
+    "genre": "novel",
+    "year": 1909,
+    "rating": 4,
+    "ageCategory": "teen",
+    "readStatus": "not started"
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "romance",
+    "year": 1813,
+    "rating": 4,
+    "ageCategory": "adult",
+    "readStatus": "not started"
+  }
+]
