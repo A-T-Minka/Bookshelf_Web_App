@@ -15,6 +15,7 @@ export const routes: Route<AppService>[] = [
 	{ method: "PUT", pattern: "/status", handler: updateBookFromShelf },
 	{ method: "GET", pattern: "/genre", handler: countBooksByGenre },
 	{ method: "GET", pattern: "/age", handler: filterByAge },
+	{ method: "GET", pattern: "/average", handler: averageRate }
 ];
 
 /**
@@ -180,4 +181,9 @@ export function filterByAge(request: HttpRequest, service: AppService): HttpResp
 	}
 	const counted = service.bookshelf.selectAge(age);
 	return respond(200, counted);
+}
+
+export function averageRate(request: HttpRequest, service: AppService): HttpResponse {
+	const average = service.bookshelf.averageRating();
+	return respond(200, average);
 }
