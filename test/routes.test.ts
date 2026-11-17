@@ -267,3 +267,31 @@ describe("filterBooksByAge", () => {
 		expect(response.body).to.deep.equal("not valid");
 	});
 });
+
+describe("average rating", () => {
+	test(" GET /average gives you the average rating", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea]);
+		const service: AppService = {
+			name: "test viewshelf",
+			bookshelf: bookshelf,
+			savePath: "test.json",
+		};
+
+		const response = await dispatch(routes, service, "GET", "/average", undefined);
+		expect(response.status).to.equal(200); //there is no other possible code here because if no books it is zero
+		expect(response.body).to.deep.equal(3.5);
+	});
+
+	test(" GET /average gives you 0 when no books", async () => {
+		const bookshelf = new Bookshelf([]);
+		const service: AppService = {
+			name: "test viewshelf",
+			bookshelf: bookshelf,
+			savePath: "test.json",
+		};
+
+		const response = await dispatch(routes, service, "GET", "/average", undefined);
+		expect(response.status).to.equal(200); //there is no other possible code here because if no books it is zero
+		expect(response.body).to.deep.equal(0);
+	});
+});
