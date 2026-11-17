@@ -58,4 +58,15 @@ export class Bookshelf {
 		});
 		return new Bookshelf(ageBooks);
 	}
+
+	averageRating(): number {
+		const ratings = this.books.map((b: Book) => b.getRating());
+		if (ratings.length === 0 ) {
+			return 0;
+		}
+		const sum = ratings.reduce((acc, rating) => acc + rating, 0);
+		const average = sum/ratings.length;
+
+		return average;
+	}
 }
