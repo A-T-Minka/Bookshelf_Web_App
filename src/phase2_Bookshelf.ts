@@ -61,12 +61,25 @@ export class Bookshelf {
 
 	averageRating(): number {
 		const ratings = this.books.map((b: Book) => b.getRating());
-		if (ratings.length === 0 ) {
+		if (ratings.length === 0) {
 			return 0;
 		}
 		const sum = ratings.reduce((acc, rating) => acc + rating, 0);
-		const average = sum/ratings.length;
+		const average = sum / ratings.length;
 
 		return average;
+	}
+
+	removeBook(title: string): Bookshelf {
+		const titles = this.books.map((b) => {
+			return b.getTitle();
+		});
+		const found = titles.find((titleOfBook) => titleOfBook === title);
+
+		if (found === undefined) {
+			return new Bookshelf(this.books);
+		}
+		const remaining = this.books.filter((b) => b.getTitle() !== title);
+		return new Bookshelf(remaining);
 	}
 }
