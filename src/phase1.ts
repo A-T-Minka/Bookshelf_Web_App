@@ -51,7 +51,7 @@
 // 	return false;
 // }
 // /*
-// MAIN INVARIANT: there can be no duplicate books in a bookshelf 
+// MAIN INVARIANT: there can be no duplicate books in a bookshelf
 // (two books with the same title and author are considered duplicates)
 // */
 // export function makeBookShelf(books: Book[]): BookShelf {
