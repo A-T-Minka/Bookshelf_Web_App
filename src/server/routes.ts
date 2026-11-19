@@ -15,7 +15,8 @@ export const routes: Route<AppService>[] = [
 	{ method: "PUT", pattern: "/status", handler: updateBookFromShelf },
 	{ method: "GET", pattern: "/genre", handler: countBooksByGenre },
 	{ method: "GET", pattern: "/age", handler: filterByAge },
-	{ method: "GET", pattern: "/average", handler: averageRate }
+	{ method: "GET", pattern: "/average", handler: averageRate },
+	{ method: "DELETE", pattern: "/remove", handler: bookRemoval },
 ];
 
 /**
@@ -87,7 +88,8 @@ export async function addBooktoShelf(request: HttpRequest, service: AppService):
 				request.body.readStatus !== "finished")
 		) {
 			return respond(400, "body not valid");
-		} let updateShelf: Bookshelf
+		}
+		let updateShelf: Bookshelf;
 		try {
 			const newBook = new Book(
 				request.body.title,
@@ -108,14 +110,15 @@ export async function addBooktoShelf(request: HttpRequest, service: AppService):
 				return respond(409, error.message);
 			}
 			return respond(400, "invalid request");
-		} service.bookshelf = updateShelf
+		}
+		service.bookshelf = updateShelf;
 		try {
 			await saveBookshelf(service);
 		} catch {
-			return respond(500, "could not save")
+			return respond(500, "could not save");
 		}
 		return respond(201, updateShelf.viewBookshelf());
-	} 
+	}
 	return respond(400, "body not valid");
 }
 
@@ -137,18 +140,18 @@ export async function updateBookFromShelf(request: HttpRequest, service: AppServ
 			return respond(400, "body not valid"); //bad types
 		}
 		for (let x = 0; x < getShelf.length; x = x + 1) {
-			if (getShelf[x].getTitle() === request.body.title 
-			&& getShelf[x].getAuthor() === request.body.author) {
+			if (getShelf[x].getTitle() === request.body.title && getShelf[x].getAuthor() === request.body.author) {
 				let updated: Book;
 				try {
-				updated = getShelf[x].updateStatus(request.body.readStatus);
+					updated = getShelf[x].updateStatus(request.body.readStatus);
 				} catch {
-						return respond(400, "status update didn't work");
-					} try {
-				await saveBookshelf(service);
-			} catch {
-					return respond(500, "could not save")
-				}   
+					return respond(400, "status update didn't work");
+				}
+				try {
+					await saveBookshelf(service);
+				} catch {
+					return respond(500, "could not save");
+				}
 				return respond(200, updated);
 			}
 		}
@@ -187,3 +190,20 @@ export function averageRate(request: HttpRequest, service: AppService): HttpResp
 	const average = service.bookshelf.averageRating();
 	return respond(200, average);
 }
+
+export async function bookRemoval(request: HttpRequest, service: AppService): Promise<HttpResponse> {
+	const title = request.query.title;
+	if (title === undefined) {
+		return respond(400, "missing the title in query")
+	}
+	const update = service.bookshelf.removeBook(title);
+	service.bookshelf = update;
+	try {
+		await saveBookshelf(service);
+	} catch {
+		return respond(500, "didn't save");
+	}
+	return respond(200, update);
+}
+
+
