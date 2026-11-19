@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 import { Book } from "../src/phase2_Book";
 import { Bookshelf } from "../src/phase2_Bookshelf";
 import { dispatch, type HttpRequest, type HttpResponse, type Route, respond } from "../src/server/framework/router";
+import { readJsonFile } from "../src/server/persistence";
 import { routes } from "../src/server/routes";
 import { AppService, startService } from "../src/server/service";
-import { readJsonFile } from "../src/server/persistence";
 
 const greenEggs: Book = new Book("Green Eggs and Ham", "Doctor Seuss", "picture book", 1960, 3, "child", "not started");
 
@@ -77,8 +77,7 @@ describe("addBooktoShelf", () => {
 		expect(response.body).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice]);
 		const reload = await startService(service.savePath);
 		const reloadedBooks = reload.bookshelf.viewBookshelf();
-		expect(reloadedBooks).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice])
-
+		expect(reloadedBooks).to.deep.equal([greenEggs, anneOfAvonlea, prideAndPrejudice]);
 	});
 
 	test(" POST /books throws if book is already on shelf", async () => {
@@ -110,7 +109,7 @@ describe("updateBookFromShelf", () => {
 			author: prideAndPrejudice.getAuthor(),
 			readStatus: "in progress",
 		});
-		expect(response.status).to.equal(200); 
+		expect(response.status).to.equal(200);
 		const booksAfter = service.bookshelf.viewBookshelf();
 		expect(booksAfter.some((b) => b.getTitle() === "Pride and Prejudice")).to.equal(true);
 		expect(prideAndPrejudice.getStatus()).to.equal("in progress");
@@ -293,5 +292,45 @@ describe("average rating", () => {
 		const response = await dispatch(routes, service, "GET", "/average", undefined);
 		expect(response.status).to.equal(200); //there is no other possible code here because if no books it is zero
 		expect(response.body).to.deep.equal(0);
+	});
+});
+
+describe("delete books", () => {
+	test(" DELETE /remove removes a book", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables]);
+		const service: AppService = {
+			name: "test viewshelf",
+			bookshelf: bookshelf,
+			savePath: "test7.json",
+		};
+
+		const response = await dispatch(
+			routes,
+			service,
+			"DELETE",
+			"/remove?title=Green%20Eggs%20and%20Ham",
+			"Green Eggs and Ham",
+		);
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal({ books: [anneOfAvonlea, anneOfGreenGables] });
+	});
+
+	test(" DELETE /remove gives you a message if book not in shelf", async () => {
+		const bookshelf = new Bookshelf([greenEggs, anneOfAvonlea, anneOfGreenGables]);
+		const service: AppService = {
+			name: "test viewshelf",
+			bookshelf: bookshelf,
+			savePath: "test7.json",
+		};
+
+		const response = await dispatch(
+			routes,
+			service,
+			"DELETE",
+			"/remove",
+			"Green Eggs and Ham",
+		);
+		expect(response.status).to.equal(400);
+		expect(response.body).to.deep.equal("missing the title in query");
 	});
 });
