@@ -194,7 +194,7 @@ export function averageRate(request: HttpRequest, service: AppService): HttpResp
 export async function bookRemoval(request: HttpRequest, service: AppService): Promise<HttpResponse> {
 	const title = request.query.title;
 	if (title === undefined) {
-		return respond(400, "missing the title in query")
+		return respond(400, "missing the title in query");
 	}
 	const update = service.bookshelf.removeBook(title);
 	service.bookshelf = update;
@@ -205,5 +205,3 @@ export async function bookRemoval(request: HttpRequest, service: AppService): Pr
 	}
 	return respond(200, update);
 }
-
-
