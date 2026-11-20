@@ -83,8 +83,9 @@ As a reader with an existing bookshelf, I want to be able to remove a book from 
 #### Success criteria:
 - Given a bookshelf with 10 books, when I remove a book, I should get a bookshelf containing 9 books.
 - Given a bookshelf with 10 books, when I remove a book, next time I load it it should only contain 9 books.
+- Given a boook that doesn't exist, when I try to remove a book, no changes will occur but the same bookshelf will appear.
 #### Error Criteria: 
-- Given a boook that doesn't exist, when I try to remove it an error message will show and no changes will take place. 
+- When missing a title to search for, when I try to remove it an error message will show.
 
 
 ### User Story 8: average rating
@@ -92,8 +93,9 @@ As a reader with an existing bookshelf, I want to be able to remove a book from 
 As a reader with an existing bookshelf, I want to be able to get the average rating of my shelf, so that I can see if my reading list is made up of high quality literature.
 #### Success criteria:
 - Given a bookshelf with 3 books rated 4 3 2 respectively, when I get the average I should be returned the number 3.
+- Given a bookshelf with 0 books, when I try to get the rating it will automatically return a rating of 0 (will not divide by 0).
 #### Error Criteria: 
-- Given a bookshelf with 0 books, when I try to get the rating it will return an error (avoiding division by zero).
+
 
 
 ### Project Specification
