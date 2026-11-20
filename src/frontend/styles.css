@@ -1,0 +1,45 @@
+body {
+    margin: 0;
+    background-color: #f6efe0;
+    font-family: Georgia, serif;
+}
+
+/*main thingy*/
+.workspace {
+    display: flex;
+    min-height: 100vh;
+}
+
+/*the sidebar*/
+.sidebar {
+    width: 300px;
+    padding: 25px;
+    background-color: #e8ddc9;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 25px;
+    color:black
+}
+
+h2 {
+    font-size: 15px;
+    color:black
+}
+
+/*FORMATTING FOR BUTTON*/
+button {
+    padding: 12px;
+    background-color: #72552f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
