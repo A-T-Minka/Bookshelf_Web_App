@@ -323,13 +323,7 @@ describe("delete books", () => {
 			savePath: "test7.json",
 		};
 
-		const response = await dispatch(
-			routes,
-			service,
-			"DELETE",
-			"/remove",
-			"Green Eggs and Ham",
-		);
+		const response = await dispatch(routes, service, "DELETE", "/remove", "Green Eggs and Ham");
 		expect(response.status).to.equal(400);
 		expect(response.body).to.deep.equal("missing the title in query");
 	});
