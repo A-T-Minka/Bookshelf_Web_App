@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { Book } from "../src/phase2_Book";
-import { Bookshelf } from "../src/phase2_Bookshelf";
-import { dispatch, type HttpRequest, type HttpResponse, type Route, respond } from "../src/server/framework/router";
-import { readJsonFile } from "../src/server/persistence";
-import { routes } from "../src/server/routes";
-import { AppService, startService } from "../src/server/service";
+import { Book } from "../phase2_Book";
+import { Bookshelf } from "../phase2_Bookshelf";
+import { dispatch, type HttpRequest, type HttpResponse, type Route, respond } from "./framework/router";
+import { readJsonFile } from "./persistence";
+import { routes } from "./routes";
+import { AppService, startService } from "./service";
 
 const greenEggs: Book = new Book("Green Eggs and Ham", "Doctor Seuss", "picture book", 1960, 3, "child", "not started");
 
