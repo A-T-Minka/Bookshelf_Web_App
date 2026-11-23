@@ -1,12 +1,144 @@
-<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<title>CPSC 210 Project</title>
-	</head>
-	<body>
-		<h1>CPSC 210 Project</h1>
-		<p>The server is running. Try <a href="health">/health</a>.</p>
-		<p>In Phase 3, replace this page with your own and add <code>src/browser.ts</code>. <code>pnpm start</code> bundles it into <code>app.js</code>.</p>
-	</body>
+<head>
+    <meta charset="UTF-8">
+    <title>Build your Bookshelf</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="workspace">
+
+        <aside class="sidebar">
+            <h1>Build your Bookshelf</h1>
+
+            <form id="bookForm">
+                <p>
+                    <label for="title">Title</label>
+                    <input type="text" id="title" required>
+                </p>
+
+                <p>
+                    <label for="author">Author</label>
+                    <input type="text" id="author" required>
+                </p>
+
+                <p>
+                    <label for="bookGenre">Genre</label>
+                    <select id="bookGenre" required>
+                        <option value="">Select genre</option>
+                        <option>novel</option>
+                        <option>sci-fi</option>
+                        <option>romance</option>
+                        <option>thriller</option>
+                        <option>non-fiction</option>
+                        <option>picture book</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="year">Year (1-2026)</label>
+                    <input type="number" id="year" min="1" max="2026" required>
+                </p>
+
+                 <p>
+                    <label for="rating">Rating (1-5)</label>
+                    <input type="number" id="rating" min="1" max="5" required>
+                </p>
+
+                <p>
+                    <label for="age">Age category</label>
+                    <select id="age" required>
+                        <option value="">Select age category</option>
+                        <option>child</option>
+                        <option>teen</option>
+                        <option>adult</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="status">Status</label>
+                    <select id="status" required>
+                        <option value="">Select status</option>
+                        <option>not started</option>
+                        <option>in progress</option>
+                        <option>finished</option>
+                    </select>
+                </p>
+
+                <button type="submit">Add Book</button>
+            
+            </form>
+
+            <h2>Count books with given genre</h2>
+             <form id="countBooks">
+            <label for="genreCountingForm">Genre type:</label>
+             <select id="genreCountingForm" required>
+                        <option value="">Select genre</option>
+                        <option>novel</option>
+                        <option>sci-fi</option>
+                        <option>romance</option>
+                        <option>thriller</option>
+                        <option>non-fiction</option>
+                        <option>picture book</option>
+            </select>
+             <button type="submit">Select</button>
+            </form>
+
+            <h2>Filter shelf by age category</h2>
+            <form id="ageFilterForm">
+            <label for="categorySelectingForm">Filter by:</label>
+            <select id="categorySelectingForm" name="category">
+                <option value="">Select an age category</option>
+                <option value="child">Child</option>
+                <option value="teen">Teen</option>
+                <option value="adult">Adult</option>
+            </select>
+
+            <button type="submit">Select</button>
+            </form>
+
+            <h2>Remove book</h2>
+            <form id = "removeBookForm">
+                <label for="removeBookTitle">Book title:</label>
+                <input type="text" id="removeBookTitle" required>
+                <button type="submit">Select</button> 
+            </form>
+
+
+            <h2>Update read status</h2>
+            
+            <form id="updateStatusForm">
+            <label for="statusBookForm">Book:</label>
+            <select id="statusBookForm" name="category">
+                <option value="">Select a book</option>
+            </select>
+
+         
+            <label for="statusForm">Change status to:</label>
+            <select id="statusForm" name="category">
+                <option value="">Select status</option>
+                <option>not started</option>
+                <option>in progress</option>
+                <option>finished</option>
+            </select>
+
+            <button type="submit">Select</button>
+            </form>
+
+
+            
+        </aside>
+
+        <main class="main-content">
+            <h2>My Bookshelf</h2>
+			<p id="message"></p>
+            <div id="booksContainer"></div>
+        </main>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
 </html>
