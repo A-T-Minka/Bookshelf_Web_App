@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Pickle",
+    "author": "Purple",
+    "genre": "sci-fi",
+    "year": 1899,
+    "rating": 4,
+    "ageCategory": "teen",
+    "readStatus": "in progress"
+  },
+  {
+    "title": "Turnip",
+    "author": "Blue",
+    "genre": "thriller",
+    "year": 1899,
+    "rating": 4,
+    "ageCategory": "teen",
+    "readStatus": "in progress"
+  }
+]
