@@ -132,3 +132,14 @@ export async function addBook(fetchLike: FetchLike, book: BookData): Promise<Res
 	}
 	return { ok: true, value: body.value };
 }
+
+export async function genreCount(fetchLike: FetchLike, genre: Genre): Promise<Result<Number, string>> {
+	const body = await sendJson(fetchLike, "genre?genre=" + encodeURIComponent(genre))
+	if (body.ok === false) {
+		return body;
+	}
+	if (typeof body.value !== "number") {
+		return {ok: false, error: "server produces non-number count"}
+	}
+	return { ok: true, value: Number(body.value) };
+}

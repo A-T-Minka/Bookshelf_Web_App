@@ -1,4 +1,4 @@
-import { addBook, BookData, type FetchLike, getBooks, isCategory, isGenre, isStatus } from "./api";
+import { addBook, BookData, type FetchLike, genreCount, getBooks, isCategory, isGenre, isStatus } from "./api";
 import { requireElement } from "./dom";
 
 export class BookshelfPage {
@@ -16,6 +16,14 @@ export class BookshelfPage {
             event.preventDefault();
             void this.toAdd();
         })
+
+        // for the countform!!!
+        requireElement<HTMLFormElement>(this.document, "#countBooks").addEventListener("submit", (event) => {
+            event.preventDefault();
+            void this.toCount();
+        })
+
+
 		const response = await getBooks(this.fetchLike);
 
 		// want to be able to tell what problem is
@@ -64,7 +72,24 @@ export class BookshelfPage {
         }
         message.textContent = "Added: " + bookToAdd.title + "!";
         this.showTheBooks(result.value)
+    }
 
+    private async toCount(): Promise<void> {
+        const message = requireElement<HTMLParagraphElement>(this.document, "#message");
+        const genre = requireElement<HTMLSelectElement>(this.document, "#genreCountingForm").value
+
+        if (isGenre(genre) === false) {
+            message.textContent = "Please pick a genre";
+            return;
+        }
+        const genretoUse = genre
+        const result = await genreCount(this.fetchLike, genretoUse);
+       
+        if (result.ok === false) {
+            message.textContent = "Error: " + result.error;
+            return;
+        }
+        message.textContent = "You have " + result.value + " " + genre + " books!";
 
     }
 
