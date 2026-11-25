@@ -1,4 +1,4 @@
-import { addBook, BookData, type FetchLike, genreCount, getBooks, isCategory, isGenre, isStatus } from "./api";
+import { addBook, BookData, type FetchLike, genreCount, getBooks, isCategory, isGenre, isStatus, selectAge } from "./api";
 import { requireElement } from "./dom";
 
 export class BookshelfPage {
@@ -90,6 +90,27 @@ export class BookshelfPage {
             return;
         }
         message.textContent = "You have " + result.value + " " + genre + " books!";
+
+    }
+
+
+    private async toFilterAge(): Promise<void> {
+        const message = requireElement<HTMLParagraphElement>(this.document, "#message");
+        const ageCategory = requireElement<HTMLSelectElement>(this.document, "#ageFilterForm").value
+
+        if (isCategory(ageCategory) === false) {
+            message.textContent = "Please pick a genre";
+            return;
+        }
+        const categoryToUse = ageCategory
+        const result = await selectAge(this.fetchLike, categoryToUse);
+       
+        if (result.ok === false) {
+            message.textContent = "Error: " + result.error;
+            return;
+        }
+        message.textContent = "Showing books from category: " + categoryToUse + " !";
+        this.showTheBooks(result.value);
 
     }
 

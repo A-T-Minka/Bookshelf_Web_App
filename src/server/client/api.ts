@@ -143,3 +143,16 @@ export async function genreCount(fetchLike: FetchLike, genre: Genre): Promise<Re
 	}
 	return { ok: true, value: Number(body.value) };
 }
+
+export async function selectAge(fetchLike: FetchLike, category: Category): Promise<Result<BookData[], string>> {
+	const body = await sendJson(fetchLike, "age?age=" + encodeURIComponent(category))
+	if (body.ok === false) {
+		return body;
+	}
+	if (!Array.isArray(body.value)) {
+		return {ok: false, error: "server produces non-list body"}
+	}
+	return { ok: true, value: body.value };
+}
+
+
