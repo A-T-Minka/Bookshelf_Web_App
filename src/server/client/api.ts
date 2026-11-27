@@ -1,5 +1,5 @@
 import type { Result } from "@ubccpsc/210-toolkit/core";
-import { isNumber } from "chart.js/helpers";
+
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
