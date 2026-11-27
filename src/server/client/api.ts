@@ -1,4 +1,5 @@
 import type { Result } from "@ubccpsc/210-toolkit/core";
+import { isNumber } from "chart.js/helpers";
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -117,13 +118,12 @@ export async function getBooks(fetchLike: FetchLike): Promise<Result<BookData[],
 	return { ok: true, value: body.value };
 }
 
-
 export async function addBook(fetchLike: FetchLike, book: BookData): Promise<Result<BookData[], string>> {
 	const body = await sendJson(fetchLike, "add", {
-        method: "POST",
-        headers: { "Content-Type": "application/json"},
-        body: JSON.stringify(book)
-    });
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(book),
+	});
 	if (body.ok === false) {
 		return body;
 	}
@@ -134,25 +134,69 @@ export async function addBook(fetchLike: FetchLike, book: BookData): Promise<Res
 }
 
 export async function genreCount(fetchLike: FetchLike, genre: Genre): Promise<Result<Number, string>> {
-	const body = await sendJson(fetchLike, "genre?genre=" + encodeURIComponent(genre))
+	const body = await sendJson(fetchLike, "genre?genre=" + encodeURIComponent(genre));
 	if (body.ok === false) {
 		return body;
 	}
 	if (typeof body.value !== "number") {
-		return {ok: false, error: "server produces non-number count"}
+		return { ok: false, error: "server produces non-number count" };
 	}
 	return { ok: true, value: Number(body.value) };
 }
 
 export async function selectAge(fetchLike: FetchLike, category: Category): Promise<Result<BookData[], string>> {
-	const body = await sendJson(fetchLike, "age?age=" + encodeURIComponent(category))
+	const body = await sendJson(fetchLike, "age?ageCategory=" + encodeURIComponent(category));
+
 	if (body.ok === false) {
 		return body;
 	}
-	if (!Array.isArray(body.value)) {
-		return {ok: false, error: "server produces non-list body"}
+	if (!isBookshelf(body.value)) {
+		return { ok: false, error: "server produces non-list body" };
 	}
 	return { ok: true, value: body.value };
 }
 
+export async function removeBook(fetchLike: FetchLike, title: string): Promise<Result<BookData[], string>> {
+	const body = await sendJson(fetchLike, "remove?title=" + encodeURIComponent(title), {
+		method: "DELETE",
+	});
+	if (body.ok === false) {
+		return body;
+	}
+	if (!Array.isArray(body.value)) {
+		return { ok: false, error: "bad format" };
+	}
+	return { ok: true, value: body.value as BookData[] };
+}
 
+export async function updateStatus(
+	fetchLike: FetchLike,
+	title: string,
+	author: string,
+	status: Status,
+): Promise<Result<BookData[], string>> {
+	const body = await sendJson(fetchLike, "status", {
+		method: "PUT",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ title: title, author: author, readStatus: status }),
+	});
+
+	if (body.ok === false) {
+		return body;
+	}
+	if (!isBookshelf(body.value)) {
+		return { ok: false, error: "bad format" };
+	}
+	return { ok: true, value: body.value };
+}
+
+export async function averageGet(fetchLike: FetchLike): Promise<Result<number, string>> {
+	const body = await sendJson(fetchLike, "average");
+	if (body.ok === false) {
+		return body;
+	}
+	if (typeof body.value !== "number") {
+		return { ok: false, error: "body not a number value" };
+	}
+	return { ok: true, value: body.value };
+}

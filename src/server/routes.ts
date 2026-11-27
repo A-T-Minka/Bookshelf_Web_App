@@ -137,7 +137,7 @@ export async function updateBookFromShelf(request: HttpRequest, service: AppServ
 				request.body.readStatus !== "in progress" &&
 				request.body.readStatus !== "finished")
 		) {
-			return respond(400, {error: "body not valid"}); //bad types
+			return respond(400, { error: "body not valid" }); //bad types
 		}
 		for (let x = 0; x < getShelf.length; x = x + 1) {
 			if (getShelf[x].getTitle() === request.body.title && getShelf[x].getAuthor() === request.body.author) {
@@ -145,19 +145,19 @@ export async function updateBookFromShelf(request: HttpRequest, service: AppServ
 				try {
 					updated = getShelf[x].updateStatus(request.body.readStatus);
 				} catch {
-					return respond(400, {error: "status update didn't work"});
+					return respond(400, { error: "status update didn't work" });
 				}
 				try {
 					await saveBookshelf(service);
 				} catch {
-					return respond(500, {error: "could not save"});
+					return respond(500, { error: "could not save" });
 				}
-				return respond(200, updated);
+				return respond(200, service.bookshelf.viewBookshelf());
 			}
 		}
-		return respond(404, {error: "book not found"}); //book is not in shelf
+		return respond(404, { error: "book not found" }); //book is not in shelf
 	}
-	return respond(400, {error: "book not valid"}); //needed one more error
+	return respond(400, { error: "book not valid" }); //needed one more error
 }
 
 export function countBooksByGenre(request: HttpRequest, service: AppService): HttpResponse {
@@ -171,7 +171,7 @@ export function countBooksByGenre(request: HttpRequest, service: AppService): Ht
 			genre !== "non-fiction" &&
 			genre !== "picture book")
 	) {
-		return respond(400, {error: "not valid"});
+		return respond(400, { error: "not valid" });
 	}
 	const counted = service.bookshelf.countGenre(genre);
 	return respond(200, counted);
@@ -180,10 +180,10 @@ export function countBooksByGenre(request: HttpRequest, service: AppService): Ht
 export function filterByAge(request: HttpRequest, service: AppService): HttpResponse {
 	const age = request.query.ageCategory;
 	if (!("ageCategory" in request.query) || (age !== "child" && age !== "teen" && age !== "adult")) {
-		return respond(400, {error: "not valid"});
+		return respond(400, { error: "not valid" });
 	}
 	const counted = service.bookshelf.selectAge(age);
-	return respond(200, counted);
+	return respond(200, counted.viewBookshelf());
 }
 
 export function averageRate(request: HttpRequest, service: AppService): HttpResponse {
@@ -194,14 +194,14 @@ export function averageRate(request: HttpRequest, service: AppService): HttpResp
 export async function bookRemoval(request: HttpRequest, service: AppService): Promise<HttpResponse> {
 	const title = request.query.title;
 	if (title === undefined) {
-		return respond(400, {error: "missing the title in query"});
+		return respond(400, { error: "missing the title in query" });
 	}
 	const update = service.bookshelf.removeBook(title);
 	service.bookshelf = update;
 	try {
 		await saveBookshelf(service);
 	} catch {
-		return respond(500, {error: "didn't save"});
+		return respond(500, { error: "didn't save" });
 	}
-	return respond(200, update);
+	return respond(200, update.viewBookshelf());
 }

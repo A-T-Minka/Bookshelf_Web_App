@@ -100,7 +100,7 @@
             </form>
 
             <h2>Remove book</h2>
-            <form id = "removeBookForm">
+            <form id = "removeBook">
                 <label for="removeBookTitle">Book title:</label>
                 <input type="text" id="removeBookTitle" required>
                 <button type="submit">Select</button> 
@@ -110,26 +110,33 @@
             <h2>Update read status</h2>
             
             <form id="updateStatusForm">
-            <label for="statusBookForm">Book:</label>
-            <select id="statusBookForm" name="category">
-                <option value="">Select a book</option>
-            </select>
+                <div class="form-group inline-group">
+            <label for="statusTitle">Title:</label>
+            <input id="statusTitle" name="title" type="text">
+             </div> 
 
-         
-            <label for="statusForm">Change status to:</label>
-            <select id="statusForm" name="category">
+             <div class="form-group inline-group">
+            <label for="statusAuthor">Author:</label>
+            <input id="statusAuthor" name="author" type="text">
+            </div> 
+
+          <div class="form-group">
+            <label for="newStatusForm">Change status to:</label>
+            <select id="newStatusForm" name="status">
                 <option value="">Select status</option>
-                <option>not started</option>
-                <option>in progress</option>
-                <option>finished</option>
+                <option value="not started">Not started</option>
+                <option value="in progress">In progress</option>
+                <option value="finished">Finished</option>
             </select>
-
+            </div>
             <button type="submit">Select</button>
             </form>
 
-
-            
+            <h2>Average shelf rating:</h2>
+             <button type="button" id="averageRatingButton">Average</button>
+           
         </aside>
+
 
         <main class="main-content">
             <h2>My Bookshelf</h2>

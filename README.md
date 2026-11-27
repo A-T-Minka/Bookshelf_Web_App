@@ -96,6 +96,33 @@ As a reader with an existing bookshelf, I want to be able to get the average rat
 - Given a bookshelf with 0 books, when I try to get the rating it will automatically return a rating of 0 (will not divide by 0).
 #### Error Criteria: 
 
+## Final Design
+This system has two main classes - Book and Bookshelf. 
+A book contains a title, an author, a genre, a year, an age categfory and a reading status. The invariant it enforces is that title and author must be included, that year cannot be in the future, rating must be between 1-5 and genre, age cateogry and status are each a value from their respective types. Because the fields are private, there is a getter for each field. The only other method besides the constructor is the change status method which is usable through the HTTP requests.
+A bookshelf has a list of Books within it as its field and enforces the no duplicate books invariant.
+Bookshelf methods: 
+- duplicate books check
+- addBook (adds a new non-duplicate book to shelf)
+- viewShelf (allows you to view the shelf, while keeping the fields inaccessible to external changes)
+- countGenre (counts books of a given genre)
+- selectAge (selects books that have a given age category)
+- averageRating (gets the average rating of your whole shelf)
+- removeBooks (removes a book after finding it by title)
+  
+These methods cover all the user stories given above. They are then given an endpoint and HTTP method as part of the REST API backend structure, that can receive a request, complete the requested task, and then send back the data as JSON (if successful - otherwise you will get an HTTP error code and a message to tell you what went wrong). This JSON data is persisted to a JSON file, which allows you to reload the page without losing you current shelf or books. The requested information is the able to be viewed on the webpage by the user, including any errors. 
+On the frontend side, fetch() is used to send the reuest with the HTTP method that is then received by the appropriate endpoint, allowing the process above to take place and the desired data to be returned to the user.
+#### Design Strengths
+- Invariants are enforced in each class, meaning I don't have to worry about them later.
+- Wouldn't be very difficult to add a new method to bookshelf and a new endpoint for more functionality
+#### Design Weaknesses
+- Modifications to the Book class would cause problems in the Bookshelf functionality, so this design doesn't really allow for change in Book
+- Right now it is setup to only hold one bookshelf at a time, instead of allowing you to have multiple shelfs, each with some kind of identifier
+
+
+
+
+## Demo Video
+https://youtu.be/0BC4v7qGoEk
 
 
 ### Project Specification

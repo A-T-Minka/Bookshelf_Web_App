@@ -1,20 +1,29 @@
 [
   {
-    "title": "Pickle",
-    "author": "Purple",
-    "genre": "sci-fi",
-    "year": 1899,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "romance",
+    "year": 1813,
     "rating": 4,
-    "ageCategory": "teen",
+    "ageCategory": "adult",
     "readStatus": "in progress"
   },
   {
-    "title": "Turnip",
-    "author": "Blue",
-    "genre": "thriller",
-    "year": 1899,
-    "rating": 4,
-    "ageCategory": "teen",
+    "title": "Cat in the Hat",
+    "author": "Dr Seuss",
+    "genre": "picture book",
+    "year": 1957,
+    "rating": 3,
+    "ageCategory": "child",
+    "readStatus": "finished"
+  },
+  {
+    "title": "Green Eggs and Ham",
+    "author": "Dr Seuss",
+    "genre": "sci-fi",
+    "year": 1960,
+    "rating": 3,
+    "ageCategory": "child",
     "readStatus": "in progress"
   }
 ]

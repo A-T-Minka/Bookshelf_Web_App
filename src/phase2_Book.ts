@@ -38,8 +38,16 @@ export class Book {
 
 	updateStatus(newStatus: Status): Book {
 		assert(this.readStatus !== "finished", "cannot change the status of a finished book");
-		this.readStatus = newStatus;
-		return this;
+
+		return new Book(
+			(this.title = this.title),
+			(this.author = this.author),
+			(this.genre = this.genre),
+			(this.year = this.year),
+			(this.rating = this.rating),
+			(this.ageCategory = this.ageCategory),
+			(this.readStatus = newStatus),
+		);
 	}
 
 	/*
