@@ -1,8 +1,4 @@
-# CPSC 210 Project Repository
 
-This repository contains starter code for the class project. While your repository should be private during the term, you are free to share it after the final exam.
-
-For information about the project, see the course webpage.
 
 ## Configuring your environment
 
@@ -37,24 +33,3 @@ In the project folder:
 
 If you are curious, some of these commands are actually shortcuts defined in [package.json -> scripts](./package.json).
 
-## What is in the repository
-
-- `src/server/framework/`: the REST framework from Labs 3 and 4. [FRAMEWORK.md](FRAMEWORK.md) describes it. Leave it as is.
-- `src/server/service.ts`: `AppService`, the state your handlers work on, and `startService`, which builds it when the server starts. In Phase 2, put your model here.
-- `src/server/routes.ts`: your handlers and the route table. It starts with one example endpoint, `GET /health`.
-- `src/start.ts`: what `pnpm start` runs. Leave it as is.
-- `src/result.ts`: the `Result` and `Option` types from the course. Import them from here; the project does not use `@ubccpsc/210-toolkit`.
-- `public/`: files the server serves when no route matches. Your Phase 3 page goes here.
-- `test/`: your tests. `health.test.ts` is an example endpoint test.
-
-## Running and testing from an IDE
-
-The project should work properly with Visual Studio Code or WebStorm (a free download through the [JetBrains student program](https://www.jetbrains.com/community/education/#students/)).
-
-### License
-
-The work you perform on the project is your own. But **the project phase descriptions are considered private materials**. Please wait until the term is complete before sharing your project publicly.  
-
-### GenAI Policy
-
-The use of GenAI on this course project is permitted. Please see the course syllabus for complete details.

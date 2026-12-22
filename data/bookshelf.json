@@ -9,21 +9,21 @@
     "readStatus": "in progress"
   },
   {
-    "title": "Cat in the Hat",
-    "author": "Dr Seuss",
-    "genre": "picture book",
-    "year": 1957,
-    "rating": 3,
-    "ageCategory": "child",
-    "readStatus": "finished"
-  },
-  {
     "title": "Green Eggs and Ham",
     "author": "Dr Seuss",
     "genre": "sci-fi",
     "year": 1960,
     "rating": 3,
     "ageCategory": "child",
+    "readStatus": "in progress"
+  },
+  {
+    "title": "Cucumber",
+    "author": "Blue",
+    "genre": "thriller",
+    "year": 200,
+    "rating": 3,
+    "ageCategory": "teen",
     "readStatus": "in progress"
   }
 ]

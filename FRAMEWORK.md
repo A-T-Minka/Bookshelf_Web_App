@@ -1,6 +1,6 @@
 # The REST Framework
 
-This describes the REST framework in `src/server/framework/`. It is the same framework you used in Labs 3 and 4. It consists of two primary files:
+
 
 | File | What it does |
 |---|---|
